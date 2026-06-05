@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aesthetic Quantum Countdown Clock</title>
+    <style>
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; 
+        }
+
+        body { 
+            /* Beautiful No.4 Aesthetic Abstract Background */
+            background: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1964&auto=format&fit=crop') no-repeat center center fixed;
+            background-size: cover;
+            color: #3e322b; /* Deep organic brown for high readability */
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            padding: 20px;
+        }
+
+        /* Frosted Glassmorphism App Container */
+        #app-container { 
+            width: 100%; 
+            max-width: 530px; 
+            background: rgba(255, 255, 255, 0.45); 
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 24px; 
+            padding: 35px;
+            box-shadow: 0 20px 40px rgba(90, 70, 50, 0.12), inset 0 0 0 1px rgba(255,255,255,0.3); 
+            text-align: center;
+        }
+
+        h1 {
+            color: #504037;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        /* Smooth Minimalist Glass Panels */
+        .panel {
+            background: rgba(255, 255, 255, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .panel-label {
+            font-size: 0.75rem;
+            color: #6e5e54;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        #current-time {
+            font-size: 2rem;
+            font-family: 'Courier New', Courier, monospace;
+            color: #2b211a;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* Inputs Style */
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .input-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .input-box label {
+            font-size: 0.75rem;
+            color: #6e5e54;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 10px;
+            color: #4a3b32;
+            font-size: 1.3rem;
+            font-family: monospace;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            border-color: #baa495;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 10px rgba(186, 164, 149, 0.4);
+        }
+
+        /* Earthy Terracotta/Sage Green Gradient Button */
+        button {
+            width: 100%; 
+            background: linear-gradient(135deg, #a38f81, #7c8d82); 
+            color: #fff; 
+            border: none; 
+            padding: 14px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(124, 141, 130, 0.2);
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(124, 141, 130, 0.35);
+            filter: brightness(1.05);
+        }
+
+        /* Grid Display for Remaining Time */
+        #countdown-display {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .time-block {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            padding: 14px 5px;
+            border-radius: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.01);
+        }
+
+        .time-num {
+            font-size: 2rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            color: #332720;
+        }
+
+        .time-label {
+            font-size: 0.7rem;
+            color: #7a6b61;
+            text-transform: uppercase;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        #target-info {
+            font-size: 0.85rem;
+            color: #766355;
+            margin-top: 18px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="app-container">
+    <h1>Chronos Anchor</h1>
+    
+    <div class="panel">
+        <div class="panel-label">Current Time Base</div>
+        <div id="current-time">00:00:00 AM</div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-label">Set Target Offset</div>
+        <div class="input-grid">
+            <div class="input-box">
+                <label>Days</label>
+                <input type="number" id="input-days" min="0" value="0">
+            </div>
+            <div class="input-box">
+                <label>Hours</label>
+                <input type="number" id="input-hours" min="0" max="23" value="0">
+            </div>
+            <div class="input-box">
+                <label>Mins</label>
+                <input type="number" id="input-mins" min="0" max="59" value="0">
+            </div>
+        </div>
+        <button id="start-btn">Lock Target Date</button>
+    </div>
+
+    <div class="panel" style="margin-bottom: 0;">
+        <div class="panel-label">Countdown Remaining</div>
+        <div id="countdown-display">
+            <div class="time-block">
+                <div class="time-num" id="disp-days">00</div>
+                <div class="time-label">Days</div>
+            </div>
+            <div class="time-block">
+                <div class="time-num" id="disp-hours">00</div>
+                <div class="time-label">Hours</div>
+            </div>
+            <div class="time-block">
+                <div class="time-num" id="disp-mins">00</div>
+                <div class="time-label">Mins</div>
+            </div>
+            <div class="time-block">
+                <div class="time-num" id="disp-secs">00</div>
+                <div class="time-label">Secs</div>
+            </div>
+        </div>
+        <div id="target-info">Waiting to lock sequence...</div>
+    </div>
+</div>
+
+<script>
+    let countdownInterval = null;
+    let targetEndTime = null;
+
+    const currentTimeDisp = document.getElementById('current-time');
+    const startBtn = document.getElementById('start-btn');
+    const targetInfo = document.getElementById('target-info');
+
+    const dispDays = document.getElementById('disp-days');
+    const dispHours = document.getElementById('disp-hours');
+    const dispMins = document.getElementById('disp-mins');
+    const dispSecs = document.getElementById('disp-secs');
+
+    function updateLiveClock() {
+        const now = new Date();
+        currentTimeDisp.textContent = now.toLocaleTimeString();
+    }
+    setInterval(updateLiveClock, 1000);
+    updateLiveClock();
+
+    startBtn.addEventListener('click', () => {
+        const days = parseInt(document.getElementById('input-days').value) || 0;
+        const hours = parseInt(document.getElementById('input-hours').value) || 0;
+        const mins = parseInt(document.getElementById('input-mins').value) || 0;
+
+        if (days === 0 && hours === 0 && mins === 0) {
+            alert("Please input a future time duration!");
+            return;
+        }
+
+        const now = new Date();
+        targetEndTime = new Date(now.getTime() + 
+            (days * 24 * 60 * 60 * 1000) + 
+            (hours * 60 * 60 * 1000) + 
+            (mins * 60 * 1000)
+        );
+
+        targetInfo.innerHTML = `Target Set: <strong>${targetEndTime.toLocaleString()}</strong>`;
+
+        if (countdownInterval) clearInterval(countdownInterval);
+
+        runCountdownEngine();
+        countdownInterval = setInterval(runCountdownEngine, 1000);
+    });
+
+    function runCountdownEngine() {
+        if (!targetEndTime) return;
+
+        const now = new Date().getTime();
+        const difference = targetEndTime.getTime() - now;
+
+        if (difference <= 0) {
+            clearInterval(countdownInterval);
+            dispDays.textContent = "00";
+            dispHours.textContent = "00";
+            dispMins.textContent = "00";
+            dispSecs.textContent = "00";
+            targetInfo.textContent = "Target Reached.";
+            playAlarmSound();
+            return;
+        }
+
+        const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((difference % (1000 * 60)) / 1000);
+
+        dispDays.textContent = String(d).padStart(2, '0');
+        dispHours.textContent = String(h).padStart(2, '0');
+        dispMins.textContent = String(m).padStart(2, '0');
+        dispSecs.textContent = String(s).padStart(2, '0');
+    }
+
+    function playAlarmSound() {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // Sweet C5 chime note
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1.5);
+        
+        osc.start();
+        osc.stop(audioCtx.currentTime + 1.5);
+    }
+</script>
+
+</body>
+</html>
